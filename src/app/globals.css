@@ -2,7 +2,7 @@
 @tailwind components;
 @tailwind utilities;
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Merriweather:wght@400;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
 
 @layer base {
   html {
@@ -10,7 +10,55 @@
   }
   
   body {
-    @apply bg-gray-50 text-gray-900 antialiased;
+    @apply bg-cyber-dark text-cyber-gray antialiased font-sans;
+    background-image: 
+      linear-gradient(rgba(0, 255, 247, 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0, 255, 247, 0.03) 1px, transparent 1px);
+    background-size: 50px 50px;
+    position: relative;
+  }
+
+  /* 扫描线效果 */
+  body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(
+      to bottom,
+      transparent,
+      rgba(0, 255, 247, 0.15),
+      transparent
+    );
+    animation: scan 8s linear infinite;
+    pointer-events: none;
+    z-index: 9999;
+  }
+
+  /* CRT 效果 */
+  body::after {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: repeating-linear-gradient(
+      0deg,
+      rgba(0, 0, 0, 0.15),
+      rgba(0, 0, 0, 0.15) 1px,
+      transparent 1px,
+      transparent 2px
+    );
+    pointer-events: none;
+    z-index: 9998;
+  }
+
+  ::selection {
+    background: rgba(0, 255, 247, 0.3);
+    color: #00fff7;
   }
 }
 
@@ -19,26 +67,168 @@
     @apply max-w-6xl mx-auto px-4 sm:px-6 lg:px-8;
   }
   
-  .btn-primary {
-    @apply inline-flex items-center px-6 py-3 border border-transparent text-base font-medium rounded-lg text-white bg-primary-600 hover:bg-primary-700 transition-colors duration-200 shadow-sm;
+  /* 霓虹按钮 */
+  .btn-neon {
+    @apply inline-flex items-center px-6 py-3 border-2 border-cyber-cyan text-cyber-cyan font-mono font-medium 
+           transition-all duration-300 relative overflow-hidden;
+    text-shadow: 0 0 10px rgba(0, 255, 247, 0.5);
   }
   
-  .btn-secondary {
-    @apply inline-flex items-center px-6 py-3 border border-gray-300 text-base font-medium rounded-lg text-gray-700 bg-white hover:bg-gray-50 transition-colors duration-200;
+  .btn-neon::before {
+    content: '';
+    @apply absolute inset-0 bg-cyber-cyan opacity-0 transition-opacity duration-300;
+    z-index: -1;
   }
   
-  .card {
-    @apply bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden hover:shadow-md transition-shadow duration-200;
+  .btn-neon:hover {
+    @apply text-cyber-dark;
+    text-shadow: none;
+    box-shadow: 0 0 20px rgba(0, 255, 247, 0.5), 0 0 40px rgba(0, 255, 247, 0.3);
   }
   
-  .link {
-    @apply text-primary-600 hover:text-primary-700 transition-colors duration-200;
+  .btn-neon:hover::before {
+    @apply opacity-100;
+  }
+
+  /* 品红色按钮 */
+  .btn-magenta {
+    @apply inline-flex items-center px-6 py-3 border-2 border-cyber-magenta text-cyber-magenta font-mono font-medium 
+           transition-all duration-300 relative overflow-hidden;
+    text-shadow: 0 0 10px rgba(255, 0, 255, 0.5);
+  }
+  
+  .btn-magenta::before {
+    content: '';
+    @apply absolute inset-0 bg-cyber-magenta opacity-0 transition-opacity duration-300;
+    z-index: -1;
+  }
+  
+  .btn-magenta:hover {
+    @apply text-cyber-dark;
+    text-shadow: none;
+    box-shadow: 0 0 20px rgba(255, 0, 255, 0.5), 0 0 40px rgba(255, 0, 255, 0.3);
+  }
+  
+  .btn-magenta:hover::before {
+    @apply opacity-100;
+  }
+  
+  /* 赛博卡片 */
+  .card-cyber {
+    @apply bg-cyber-gray-darker border border-cyber-cyan/20 rounded-lg overflow-hidden 
+           transition-all duration-300 relative;
+  }
+  
+  .card-cyber::before {
+    content: '';
+    @apply absolute inset-0 opacity-0 transition-opacity duration-300;
+    background: linear-gradient(135deg, rgba(0, 255, 247, 0.1) 0%, transparent 50%, rgba(255, 0, 255, 0.1) 100%);
+    pointer-events: none;
+  }
+  
+  .card-cyber:hover {
+    @apply border-cyber-cyan/50;
+    box-shadow: 0 0 20px rgba(0, 255, 247, 0.2), 0 0 40px rgba(0, 255, 247, 0.1);
+  }
+  
+  .card-cyber:hover::before {
+    @apply opacity-100;
+  }
+
+  /* 霓虹链接 */
+  .link-neon {
+    @apply text-cyber-cyan transition-all duration-300 relative;
+    text-shadow: 0 0 5px rgba(0, 255, 247, 0.3);
+  }
+  
+  .link-neon:hover {
+    text-shadow: 0 0 10px rgba(0, 255, 247, 0.8), 0 0 20px rgba(0, 255, 247, 0.5);
+  }
+
+  /* 终端窗口样式 */
+  .terminal {
+    @apply bg-cyber-darker border border-cyber-cyan/30 rounded-lg overflow-hidden font-mono;
+  }
+  
+  .terminal-header {
+    @apply flex items-center gap-2 px-4 py-2 bg-cyber-dark border-b border-cyber-cyan/20;
+  }
+  
+  .terminal-dot {
+    @apply w-3 h-3 rounded-full;
+  }
+  
+  .terminal-body {
+    @apply p-4 text-cyber-gray;
+  }
+
+  /* Glitch 文字效果 */
+  .glitch-text {
+    @apply relative inline-block;
+  }
+  
+  .glitch-text::before,
+  .glitch-text::after {
+    content: attr(data-text);
+    @apply absolute top-0 left-0 w-full h-full;
+  }
+  
+  .glitch-text::before {
+    color: #ff00ff;
+    animation: glitch-1 2s infinite linear alternate-reverse;
+    clip-path: polygon(0 0, 100% 0, 100% 35%, 0 35%);
+  }
+  
+  .glitch-text::after {
+    color: #00fff7;
+    animation: glitch-2 3s infinite linear alternate-reverse;
+    clip-path: polygon(0 65%, 100% 65%, 100% 100%, 0 100%);
+  }
+
+  /* 打字机效果 */
+  .typewriter {
+    overflow: hidden;
+    border-right: 3px solid #00fff7;
+    white-space: nowrap;
+    animation: typing 3.5s steps(40, end), blink-caret 0.75s step-end infinite;
+  }
+
+  /* 标签样式 */
+  .tag-cyber {
+    @apply px-3 py-1 text-xs font-mono border border-cyber-cyan/50 text-cyber-cyan 
+           transition-all duration-300;
+    text-shadow: 0 0 5px rgba(0, 255, 247, 0.3);
+  }
+  
+  .tag-cyber:hover {
+    @apply bg-cyber-cyan/10 border-cyber-cyan;
+    box-shadow: 0 0 10px rgba(0, 255, 247, 0.3);
+  }
+
+  /* 发光文字 */
+  .text-glow-cyan {
+    text-shadow: 0 0 10px rgba(0, 255, 247, 0.8), 0 0 20px rgba(0, 255, 247, 0.5), 0 0 30px rgba(0, 255, 247, 0.3);
+  }
+  
+  .text-glow-magenta {
+    text-shadow: 0 0 10px rgba(255, 0, 255, 0.8), 0 0 20px rgba(255, 0, 255, 0.5), 0 0 30px rgba(255, 0, 255, 0.3);
+  }
+  
+  .text-glow-green {
+    text-shadow: 0 0 10px rgba(0, 255, 65, 0.8), 0 0 20px rgba(0, 255, 65, 0.5);
   }
 }
 
 @layer utilities {
-  .text-gradient {
-    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary-600 to-primary-400;
+  .text-gradient-cyber {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-cyber-cyan via-cyber-magenta to-cyber-cyan;
+    background-size: 200% auto;
+    animation: gradient 3s linear infinite;
+  }
+  
+  @keyframes gradient {
+    0% { background-position: 0% center; }
+    100% { background-position: 200% center; }
   }
   
   .animate-fade-in {
@@ -48,29 +238,35 @@
   @keyframes fadeIn {
     from {
       opacity: 0;
-      transform: translateY(10px);
+      transform: translateY(20px);
     }
     to {
       opacity: 1;
       transform: translateY(0);
     }
   }
+
+  /* 边框发光 */
+  .border-glow {
+    box-shadow: 0 0 5px rgba(0, 255, 247, 0.3), inset 0 0 5px rgba(0, 255, 247, 0.1);
+  }
 }
 
-/* Markdown content styles */
+/* Markdown content styles - 赛博朋克风格 */
 .prose-custom {
-  @apply text-gray-700 leading-relaxed;
+  @apply text-cyber-gray leading-relaxed font-sans;
 }
 
 .prose-custom h1,
 .prose-custom h2,
 .prose-custom h3,
 .prose-custom h4 {
-  @apply text-gray-900 font-bold mt-8 mb-4;
+  @apply text-cyber-gray font-bold mt-8 mb-4 font-mono;
+  text-shadow: 0 0 10px rgba(0, 255, 247, 0.3);
 }
 
 .prose-custom h1 {
-  @apply text-4xl;
+  @apply text-4xl text-glow-cyan;
 }
 
 .prose-custom h2 {
@@ -102,26 +298,84 @@
   @apply mb-2;
 }
 
+.prose-custom li::marker {
+  @apply text-cyber-cyan;
+}
+
 .prose-custom a {
-  @apply text-primary-600 hover:text-primary-700 underline;
+  @apply text-cyber-cyan hover:text-cyber-magenta underline transition-colors duration-300;
+  text-shadow: 0 0 5px rgba(0, 255, 247, 0.3);
 }
 
 .prose-custom blockquote {
-  @apply border-l-4 border-primary-500 pl-4 italic my-4 text-gray-600;
+  @apply border-l-4 border-cyber-magenta pl-4 italic my-4 text-cyber-gray/80;
+  background: linear-gradient(90deg, rgba(255, 0, 255, 0.1), transparent);
 }
 
 .prose-custom code {
-  @apply bg-gray-100 px-1.5 py-0.5 rounded text-sm font-mono;
+  @apply bg-cyber-dark px-2 py-1 rounded text-sm font-mono text-cyber-green;
+  border: 1px solid rgba(0, 255, 65, 0.3);
 }
 
 .prose-custom pre {
-  @apply bg-gray-900 text-gray-100 p-4 rounded-lg overflow-x-auto my-4;
+  @apply bg-cyber-darker text-cyber-gray p-4 rounded-lg overflow-x-auto my-4 border border-cyber-cyan/20;
+  box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.5);
 }
 
 .prose-custom pre code {
-  @apply bg-transparent p-0;
+  @apply bg-transparent p-0 border-0;
 }
 
 .prose-custom img {
-  @apply rounded-lg my-6;
+  @apply rounded-lg my-6 border border-cyber-cyan/20;
+  box-shadow: 0 0 20px rgba(0, 255, 247, 0.1);
+}
+
+.prose-custom table {
+  @apply w-full border-collapse my-6;
+}
+
+.prose-custom th {
+  @apply bg-cyber-dark text-cyber-cyan font-mono font-bold px-4 py-2 text-left border border-cyber-cyan/30;
+}
+
+.prose-custom td {
+  @apply px-4 py-2 border border-cyber-cyan/20;
+}
+
+.prose-custom tr:hover {
+  @apply bg-cyber-cyan/5;
+}
+
+/* 滚动条样式 */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0a0a0f;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #00fff7, #ff00ff);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #00fff7, #00fff7);
+}
+
+/* 响应式调整 */
+@media (max-width: 768px) {
+  .glitch-text::before,
+  .glitch-text::after {
+    display: none;
+  }
+  
+  .typewriter {
+    white-space: normal;
+    border-right: none;
+    animation: none;
+  }
 }
